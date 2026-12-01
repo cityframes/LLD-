@@ -101,6 +101,14 @@ export function SmrTab() {
                   ⚠ Coûts ESTIMÉS (aucun forfait concessionnaire publié en Algérie), construits sur le barème TALHA AUTO : {plan.note}{plan.coefPrevision && plan.coefPrevision !== 1 ? ` Prévisions multipliées par ${plan.coefPrevision.toLocaleString('fr-FR')} par prudence.` : ''} À confirmer par devis du prestataire SAV.
                 </p>
               )}
+              {engineResult.prixReels && (
+                <p className="text-[9.5px] mt-1 px-2 py-1 rounded bg-[#27ae7a14] border border-[#27ae7a40] text-[#6fd3a5]">
+                  ✓ Prix RÉELS {engineResult.prixReels.source} (HT, pièces et main-d'œuvre) : vidange + filtre à huile {fmt(engineResult.prixReels.vidange)} DA
+                  {engineResult.prixReels.vidangeFiltres !== undefined ? ` · avec filtres air et gazole ${fmt(engineResult.prixReels.vidangeFiltres)} DA` : ''}
+                  {engineResult.prixReels.plaquettesAv !== undefined ? ` · plaquettes AV ${fmt(engineResult.prixReels.plaquettesAv)} DA` : ''}
+                  {engineResult.prixReels.plaquettesAr !== undefined ? ` · plaquettes AR ${fmt(engineResult.prixReels.plaquettesAr)} DA` : ''}. Les autres opérations restent estimées.
+                </p>
+              )}
               {plan?.source && (
                 <p className="text-[9.5px] mt-1 px-2 py-1 rounded bg-[#27ae7a14] border border-[#27ae7a40] text-[#6fd3a5]">
                   ✓ {plan.source}

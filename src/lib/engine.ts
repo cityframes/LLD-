@@ -50,6 +50,7 @@ export function computeEngine(params: SimulatorParams, customDuree?: number) {
     customPrices: params.smr_custom_prices,
     customHours: params.smr_custom_hours,
     plan: planEntretien,
+    prixReels: veh?.prixReels,
   });
 
   // Calcul pneumatiques
@@ -202,7 +203,7 @@ export function computeEngine(params: SimulatorParams, customDuree?: number) {
   }
 
   return {
-    planEntretien, achat, achatNet, remiseFour, portage, delai, echoir, fraisDossier, vrDecote, coutKm, inflServ,
+    planEntretien, prixReels: veh?.prixReels, achat, achatNet, remiseFour, portage, delai, echoir, fraisDossier, vrDecote, coutKm, inflServ,
     capex, apport, depot, depotRessource: !!params.p_depot_ressource, vrBrute, vrNette, vrBruteTTC, vrNetteTTC, vrFrais, vrNegative,
     waccAnn, waccM, rateLocAnn, rateLocM, besoin, duree, kmTotal,
     pmtFin, amortM_avg, revM_avg, riskM, admin, blocFi, sumLGD,
