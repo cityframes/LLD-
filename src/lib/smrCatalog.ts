@@ -5,6 +5,7 @@
  */
 
 import { PlanEntretien, TAUX_REFERENCE, vidangeHT } from './plansEntretien';
+import type { PrixReelsEntretien } from './types';
 
 export interface LaborRates {
   revision: number;    // 1 347.89 DA/h HT
@@ -532,6 +533,7 @@ export interface SmrSimulationConfig {
   customHours?: Record<string, number>;
   laborRates?: LaborRates;
   plan?: PlanEntretien;       // plan d'entretien du modèle (sinon barème TALHA 10 000 km)
+  prixReels?: PrixReelsEntretien; // prix réels du concessionnaire (remplacent l'estimation)
 }
 
 export interface MilestoneItem {
@@ -635,6 +637,25 @@ export function getEffectiveInterval(op: SmrOperation, severe: boolean) {
 /**
  * Calculateur central du plan d'entretien 10 000 KM
  */
+/**
+ * Prix réel d'une opération à partir du forfait du concessionnaire.
+ * - vidange + filtre à huile : remplace la vidange ; révision et purge comprises (0) ;
+ * - vidange + filtres air et gazole : l'écart avec la vidange est porté par le filtre à air,
+ *   le filtre à gazole (même échéance de 20 000 km) est alors compris (0) ;
+ * - plaquettes AV / AR : forfaits.
+ */
+export function prixReelOp(opId: string, pr: PrixReelsEntretien): number | undefined {
+  if (opId.startsWith('vidange')) return pr.vidange;
+  if (opId === 'revision' || opId === 'purgeGazoleDiesel') return 0;
+  if (pr.vidangeFiltres !== undefined) {
+    if (opId === 'filtreAir') return Math.max(0, pr.vidangeFiltres - pr.vidange);
+    if (opId === 'filtreGazoleDiesel') return 0;
+  }
+  if (opId === 'plaquettesAv') return pr.plaquettesAv;
+  if (opId === 'plaquettesAr') return pr.plaquettesAr;
+  return undefined;
+}
+
 export function computeDetailedSmrPlan(cfg: SmrSimulationConfig): SmrSimulationResult {
   const kmTotal = Math.max(1000, cfg.kmTotal);
   const dureeMois = Math.max(1, cfg.dureeMois);
@@ -687,7 +708,14 @@ export function computeDetailedSmrPlan(cfg: SmrSimulationConfig): SmrSimulationR
         partPrice: op.partPrice * plan.coefPieces };
     }
     return { ...op, partPrice: op.partPrice * plan.coefPieces };
-  }).map(op => (plan ? { ...op, partPrice: op.partPrice * kPrev } : op));
+  }).map(op => (plan ? { ...op, partPrice: op.partPrice * kPrev } : op))
+    .map(op => {
+      // Prix réels du concessionnaire : montant forfaitaire (pièces + main-d'œuvre), sans coefficient de prudence
+      const pr = cfg.prixReels;
+      if (!pr) return op;
+      const reel = prixReelOp(op.id, pr);
+      return reel === undefined ? op : { ...op, partPrice: reel, hours: 0 };
+    });
 
   // Détermination des paliers de 10 000 km
   // Ex: pour 120 000 km -> 10k, 20k, 30k, 40k, 50k, 60k, 70k, 80k, 90k, 100k, 110k, 120k

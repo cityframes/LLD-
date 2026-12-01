@@ -187,6 +187,16 @@ export interface Vehicle {
   prime_estimee?: boolean;    // prime Takaful estimée (pas de cotation de l'assureur)
   entretien?: string;         // plan d'entretien (clé de PLANS_ENTRETIEN)
   source?: string;            // tarif d'origine
+  /** Prix réels communiqués par le concessionnaire (DA HT, pièces et main-d'œuvre) */
+  prixReels?: PrixReelsEntretien;
+}
+
+export interface PrixReelsEntretien {
+  vidange: number;            // vidange + filtre à huile
+  vidangeFiltres?: number;    // vidange + filtres huile, air et gazole
+  plaquettesAv?: number;
+  plaquettesAr?: number;
+  source: string;
 }
 
 export const CATALOG: Vehicle[] = [
@@ -205,9 +215,9 @@ export const CATALOG: Vehicle[] = [
   // Prime Takaful annuelle : liste HR transmise par Yazid le 22/11/2026 (plus d'estimation).
   // Ajoutés à la fin pour garder les numéros des véhicules des cotations existantes.
   { model: 'RENAULT CAPTUR ALPINE', version: '1.3 TCE 155ch · BVA', cv: '—', prix: 8300000, prime_ttc: 101894.97, fuel: 'essence', entretien: 'renault_tce', source: 'HR Automobiles · nov. 2026' },
-  { model: 'RENAULT CLIO 5 ALPINE', version: '1.5 DCI 115ch · BVM', cv: '—', prix: 6700000, prime_ttc: 84467.23, fuel: 'diesel', entretien: 'renault_dci15', source: 'HR Automobiles · nov. 2026' },
-  { model: 'RENAULT CLIO 5 ALPINE', version: '1.0 TCE 90ch · BVA', cv: '—', prix: 6650000, prime_ttc: 83486.87, fuel: 'essence', entretien: 'renault_tce', source: 'HR Automobiles · nov. 2026' },
-  { model: 'DACIA DUSTER EXTREME GOLD', version: '1.3 TCE 150ch · BVA', cv: '—', prix: 7200000, prime_ttc: 89909.41, fuel: 'essence', entretien: 'renault_tce', source: 'HR Automobiles · nov. 2026' },
+  { model: 'RENAULT CLIO 5 ALPINE', version: '1.5 DCI 115ch · BVM', cv: '—', prix: 6700000, prime_ttc: 84467.23, fuel: 'diesel', entretien: 'renault_dci15', source: 'HR Automobiles · nov. 2026', prixReels: { vidange: 14285.75, vidangeFiltres: 20319.72, plaquettesAv: 10814.85, plaquettesAr: 11785.85, source: 'HR Automobiles, 01/12/2026' } },
+  { model: 'RENAULT CLIO 5 ALPINE', version: '1.0 TCE 90ch · BVA', cv: '—', prix: 6650000, prime_ttc: 83486.87, fuel: 'essence', entretien: 'renault_tce', source: 'HR Automobiles · nov. 2026', prixReels: { vidange: 9987.23, vidangeFiltres: 12254.78, plaquettesAv: 10814.85, plaquettesAr: 11785.85, source: 'HR Automobiles, 01/12/2026' } },
+  { model: 'DACIA DUSTER EXTREME GOLD', version: '1.3 TCE 150ch · BVA', cv: '—', prix: 7200000, prime_ttc: 89909.41, fuel: 'essence', entretien: 'renault_tce', source: 'HR Automobiles · nov. 2026', prixReels: { vidange: 11345.26, vidangeFiltres: 13458.95, plaquettesAv: 10814.85, plaquettesAr: 31300, source: 'HR Automobiles, 01/12/2026' } },
   { model: 'DACIA LOGAN', version: '1.0 TCe 110 ch · BVM', cv: '—', prix: 5000000, prime_ttc: 65501.07, fuel: 'essence', entretien: 'renault_tce', source: 'HR Automobiles · nov. 2026' },
   { model: 'DFSK MINI BUS 7 PLACES', version: '1.0 Essence 58ch · BVM', cv: '—', prix: 3600000, prime_ttc: 50644.16, fuel: 'essence', entretien: 'dfsk_10', source: 'HR Automobiles · nov. 2026' },
   { model: 'BMW X3 PACK 1', version: '1.6 Essence 193ch · BVA', cv: '—', prix: 20390000, prime_ttc: 233580.71, fuel: 'essence', entretien: 'bmw', source: 'HR Automobiles · nov. 2026' },
@@ -223,7 +233,7 @@ export const CATALOG: Vehicle[] = [
   { model: 'GEELY COOLRAY FULL OPTION', version: '1.5T 180ch · BVA', cv: '—', prix: 5200000, prime_ttc: 68111.88, fuel: 'essence', entretien: 'geely_15t', source: 'HR Automobiles · nov. 2026' },
   { model: 'GEELY BATTLE', version: '1.5T 181 ch · BVA', cv: '—', prix: 5300000, prime_ttc: 69203.08, fuel: 'essence', entretien: 'geely_15t', source: 'HR Automobiles · nov. 2026' },
   { model: 'ROEWE I5', version: '1.5 129 ch · BVA', cv: '—', prix: 3600000, prime_ttc: 50576.91, fuel: 'essence', entretien: 'chinois_15', source: 'HR Automobiles · nov. 2026' },
-  { model: 'VOLKSWAGEN PASSAT PRO', version: '1.5 TSI 160ch · BVA', cv: '—', prix: 8700000, prime_ttc: 106251.82, fuel: 'essence', entretien: 'vw_tsi', source: 'HR Automobiles · nov. 2026' },
+  { model: 'VOLKSWAGEN PASSAT PRO', version: '1.5 TSI 160ch · BVA', cv: '—', prix: 8700000, prime_ttc: 106251.82, fuel: 'essence', entretien: 'vw_tsi', source: 'HR Automobiles · nov. 2026', prixReels: { vidange: 41340, vidangeFiltres: 45630, plaquettesAv: 51740, plaquettesAr: 35200, source: 'HR Automobiles, 01/12/2026' } },
   { model: 'VOLKSWAGEN T-ROC R LINE', version: '1.5 TSI 160ch · BVA', cv: '—', prix: 7600000, prime_ttc: 94267.95, fuel: 'essence', entretien: 'vw_tsi', source: 'HR Automobiles · nov. 2026' },
   { model: 'VOLKSWAGEN GOLF 8.5', version: '1.5 TSI 160 ch · BVA', cv: '—', prix: 8850000, prime_ttc: 107885.64, fuel: 'essence', entretien: 'vw_tsi', source: 'HR Automobiles · nov. 2026' },
   { model: 'VOLKSWAGEN LAVIDA', version: '1.5 MPI 115 ch · BVA', cv: '—', prix: 5250000, prime_ttc: 68659.29, fuel: 'essence', entretien: 'vw_mpi', source: 'HR Automobiles · nov. 2026' },
