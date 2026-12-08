@@ -88,7 +88,7 @@ export const PLANS_ENTRETIEN: Record<string, PlanEntretien> = {
     note: 'Prix estimés (aucun tarif reçu) : huile BMW Longlife 5,25 L, pièces importées (× 2,8), main-d\'œuvre 3 500 DA/h. Le X3 G45 est supposé avoir la même option 08KM que les 320i et 520i. Moteur B48 2.0 L selon les fiches, alors que le tarif HR indique 1.6.',
   }),
   bmw_b58: P({
-    id: 'bmw_b58', label: 'BMW B58 3.0 L six cylindres (X3 M50 G45)',
+    id: 'bmw_b58', label: 'BMW B58 3.0 L six cylindres (X5 xDrive40i G05)',
     // Vidange à 10 000 km : choix de la banque (Yazid, 17/11/2026), plus prudent que les 12 000 km du constructeur
     palierKm: 10000, palierMois: 12, huileL: 6.5, prixHuileL: 3200, filtreHuile: 3500,
     tauxHoraire: 3500, coefPieces: 3.5, distribution: { type: 'chaine' },
@@ -101,7 +101,7 @@ export const PLANS_ENTRETIEN: Record<string, PlanEntretien> = {
       liquideRefroid: { km: 999999, mois: 999 },  // pas de remplacement au plan constructeur
     },
     source: 'Intervalles sourcés : fiches BMW AIR du prestataire (15 et 17/11/2026). Option 08KM « vidange huile 12 000 km / 12 mois » des 320i et 520i livrés par Best Motor Wagen (Chéraga), ramenée à 10 000 km par choix de la banque ; plan BMW SA8KM : microfiltre 24 000 km / 24 mois, bougies 48 000 km, filtre à air et examen du véhicule 60 000 km / 60 mois, liquide de frein à 36 mois puis tous les 24 mois, filtre à carburant pour le diesel seulement, plaquettes selon le capteur d\'usure (rythme du barème TALHA conservé).',
-    note: 'Prix estimés (aucun tarif reçu) : six cylindres B58 3.0 L, huile BMW Longlife 6,5 L, six bougies et freins M Sport plus chers (pièces × 3,5), main-d\'œuvre 3 500 DA/h. Intervalles repris du plan B48 (fiches du prestataire), à confirmer pour le X3 M50.',
+    note: 'Prix estimés (aucun tarif reçu) : six cylindres B58 3.0 L, huile BMW Longlife 6,5 L, six bougies et freins M Sport plus chers (pièces × 3,5), main-d\'œuvre 3 500 DA/h. Intervalles repris du plan B48 (fiches du prestataire), à confirmer pour le X5.',
   }),
   psa_diesel_20: P({
     id: 'psa_diesel_20', label: 'Peugeot / Citroën 2.0 HDi 150 (Traveller, Jumpy)',
