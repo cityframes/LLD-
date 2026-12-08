@@ -300,13 +300,13 @@ check('Prix réels HR : vidange, filtres et plaquettes remplacent l\'estimation'
   const clio = hr('1.5 DCI');
   const items = clio.r.smrPlan.milestones.flatMap(m => m.items);
   const vid = items.find(x => x.opId === 'vidangeDiesel')!;
-  near(vid.partPrice, 14285.75, 0.01, 'vidange Clio dCi au prix HR');
+  near(vid.partPrice, 14285.75 * 1.5, 0.01, 'vidange Clio dCi au prix HR × 1,5');
   assert.equal(vid.laborCost, 0, 'main-d\'œuvre comprise dans le forfait');
   assert.ok(items.filter(x => x.opId === 'revision').every(x => x.totalCostHT === 0), 'révision comprise');
   const air = items.find(x => x.opId === 'filtreAir');
-  if (air) near(air.partPrice, 20319.72 - 14285.75, 0.01, 'écart vidange + filtres');
+  if (air) near(air.partPrice, (20319.72 - 14285.75) * 1.5, 0.01, 'écart vidange + filtres');
   const pav = items.find(x => x.opId === 'plaquettesAv');
-  if (pav) near(pav.partPrice, 10814.85, 0.01, 'plaquettes AV');
+  if (pav) near(pav.partPrice, 10814.85 * 1.5, 0.01, 'plaquettes AV');
   const logan = hr('LOGAN');
   assert.ok(logan.r.prixReels === undefined, 'Logan : toujours estimé');
 });
