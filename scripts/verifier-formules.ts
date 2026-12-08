@@ -311,6 +311,16 @@ check('Prix réels HR : vidange, filtres et plaquettes remplacent l\'estimation'
   assert.ok(logan.r.prixReels === undefined, 'Logan : toujours estimé');
 });
 
+check('BMW X3 M50 : prix et prime saisis, plan B58', () => {
+  const i = CATALOG.findIndex(v => v.model === 'BMW X3 M50');
+  assert.ok(i > 48, 'ajouté après les 49 véhicules existants');
+  const v = CATALOG[i];
+  assert.equal(v.prix, 56000000); assert.equal(v.prime_ttc, 640000);
+  const m50 = run({ veh_idx: i, p_achat: v.prix, smr_engine_type: 'essence' });
+  assert.ok(m50.r.smrPlan.milestones.every(m => m.milestoneKm % 10000 === 0), 'vidange 10 000 km');
+  assert.ok(m50.r.provSMR > hr('X3 PACK 2').r.provSMR, 'six cylindres plus cher que le B48');
+});
+
 check('BMW : vidange 10 000 km (choix banque) et intervalles des fiches constructeur', () => {
   const b = hr('320I');
   const at = (op: string) => b.r.smrPlan.milestones.filter(m => m.items.some(x => x.opId === op)).map(m => m.milestoneKm);
