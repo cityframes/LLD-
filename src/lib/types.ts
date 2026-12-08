@@ -253,7 +253,7 @@ export const CATALOG: Vehicle[] = [
   { model: 'TOYOTA COROLLA', version: '1.2T 130 ch · BVA', cv: '—', prix: 6000000, prime_ttc: 76833.78, fuel: 'essence', entretien: 'toyota_12t', source: 'HR Automobiles · nov. 2026' },
   { model: 'BMW 520I PACK 1 *', version: '1.6 Essence 197ch · BVA', cv: '—', prix: 21170000, prime_ttc: 242076.56, fuel: 'essence', entretien: 'bmw', source: 'HR Automobiles · nov. 2026' },
   // Ajouté le 08/12/2026 (Yazid) : prix catalogue repris HT, prime annuelle communiquée.
-  { model: 'BMW X3 M50', version: '3.0 Essence 400ch · BVA xDrive', cv: '—', prix: 56000000, prime_ttc: 640000, fuel: 'essence', entretien: 'bmw_b58', source: 'Ajouts Al Salam Bank · déc. 2026' },
+  { model: 'BMW X5 xDrive40i', version: '3.0 Essence 400ch · BVA', cv: '—', prix: 56000000, prime_ttc: 640000, fuel: 'essence', entretien: 'bmw_b58', source: 'Ajouts Al Salam Bank · déc. 2026' },
 ];
 
 export const V11_PROFILES: Record<string, any> = {
