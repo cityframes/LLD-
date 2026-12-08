@@ -106,7 +106,7 @@ export function SmrTab() {
                   ✓ Prix RÉELS {engineResult.prixReels.source} (HT, pièces et main-d'œuvre) : vidange + filtre à huile {fmt(engineResult.prixReels.vidange)} DA
                   {engineResult.prixReels.vidangeFiltres !== undefined ? ` · avec filtres air et gazole ${fmt(engineResult.prixReels.vidangeFiltres)} DA` : ''}
                   {engineResult.prixReels.plaquettesAv !== undefined ? ` · plaquettes AV ${fmt(engineResult.prixReels.plaquettesAv)} DA` : ''}
-                  {engineResult.prixReels.plaquettesAr !== undefined ? ` · plaquettes AR ${fmt(engineResult.prixReels.plaquettesAr)} DA` : ''}. Les autres opérations restent estimées.
+                  {engineResult.prixReels.plaquettesAr !== undefined ? ` · plaquettes AR ${fmt(engineResult.prixReels.plaquettesAr)} DA` : ''}{plan?.coefPrevision && plan.coefPrevision !== 1 ? `, majorés × ${plan.coefPrevision.toLocaleString('fr-FR')} par prudence` : ''}. Les autres opérations restent estimées.
                 </p>
               )}
               {plan?.source && (

@@ -710,11 +710,12 @@ export function computeDetailedSmrPlan(cfg: SmrSimulationConfig): SmrSimulationR
     return { ...op, partPrice: op.partPrice * plan.coefPieces };
   }).map(op => (plan ? { ...op, partPrice: op.partPrice * kPrev } : op))
     .map(op => {
-      // Prix réels du concessionnaire : montant forfaitaire (pièces + main-d'œuvre), sans coefficient de prudence
+      // Prix réels du concessionnaire : montant forfaitaire (pièces + main-d'œuvre), majoré du même
+      // coefficient de prudence que l'estimation (Yazid, 08/12/2026)
       const pr = cfg.prixReels;
       if (!pr) return op;
       const reel = prixReelOp(op.id, pr);
-      return reel === undefined ? op : { ...op, partPrice: reel, hours: 0 };
+      return reel === undefined ? op : { ...op, partPrice: reel * kPrev, hours: 0 };
     });
 
   // Détermination des paliers de 10 000 km
