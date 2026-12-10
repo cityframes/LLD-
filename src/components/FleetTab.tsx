@@ -19,7 +19,7 @@ function load(): FleetState | null {
     const s = localStorage.getItem(KEY);
     if (!s) return null;
     const d = JSON.parse(s) as FleetState;
-    return { ...d, lines: (d.lines || []).map(l => ({ ...l, params: { ...DEFAULTS, ...l.params } })) };
+    return { ...d, date: new Date().toLocaleDateString('fr-FR'), lines: (d.lines || []).map(l => ({ ...l, params: { ...DEFAULTS, ...l.params } })) };
   } catch { return null; }
 }
 

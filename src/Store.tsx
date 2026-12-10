@@ -7,14 +7,18 @@ type Action =
   | { type: 'RESET' }
   | { type: 'LOAD'; payload: SimulatorParams };
 
+// Date d'édition de l'offre : toujours la date du jour quand on ouvre la page, une cotation
+// enregistrée ou une ligne de flotte (elle reste modifiable à la main ensuite)
+export const today = () => new Date().toLocaleDateString('fr-FR');
+
 function reducer(state: SimulatorParams, action: Action): SimulatorParams {
   switch (action.type) {
     case 'SET_PARAM':
       return { ...state, [action.payload.key]: action.payload.value };
     case 'RESET':
-      return { ...DEFAULTS };
+      return { ...DEFAULTS, clientDate: today() };
     case 'LOAD':
-      return action.payload;
+      return { ...action.payload, clientDate: today() };
     default:
       return state;
   }
